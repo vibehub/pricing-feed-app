@@ -1,0 +1,69 @@
+For a retail organization operating across approximately 3000 stores in multiple countries, the system must address several non-functional requirements.
+
+Scalability
+
+The system supports scalability through:
+• stateless REST APIs
+• pagination for large search results
+• database indexing on frequently queried fields
+
+The backend can be horizontally scaled behind a load balancer if required.
+
+Performance
+
+Performance is addressed through:
+• streaming CSV processing
+• database indexing
+• paginated query responses
+
+Indexes are created on store_id, sku, and price_date to optimize search queries.
+
+Reliability and Data Integrity
+
+Data integrity is ensured through:
+• database constraints
+• unique business key enforcement
+• input validation during CSV ingestion
+
+Flyway database migrations ensure consistent schema management.
+
+Availability
+
+The system design supports deployment in distributed environments where multiple application instances connect to the same database.
+
+Maintainability
+
+Maintainability is achieved through:
+• clear separation between frontend, backend, and database layers
+• modular Spring Boot architecture
+• migration-based schema evolution
+
+Security
+
+For this implementation, the application assumes internal enterprise usage. Production systems would incorporate:
+
+• authentication and authorization
+• role-based access control
+• audit logging
+• HTTPS encryption
+
+Observability
+
+The application produces structured logs via Spring Boot logging. In production environments this could be integrated with monitoring platforms such as Prometheus and Grafana.
+
+
+
+The following assumptions were made while designing the system:
+
+CSV file headers follow a predefined format -
+Store ID, SKU, Product Name, Price, Date
+
+The combination of Store ID, SKU, and Date uniquely identifies a pricing record.
+
+All prices are represented in the same currency.
+
+Uploaded CSV files are expected to be well-formed with reasonable file sizes.
+
+Authentication and authorization are not included as part of this assignment but can be integrated in a production environment.
+
+Pricing records can be edited by authorized business users.

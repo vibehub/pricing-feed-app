@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pricing_db
+    username: postgres
+    password: super
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true

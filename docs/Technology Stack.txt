@@ -1,0 +1,29 @@
+Technology Stack
+
+Frontend: Angular
+Backend: Spring Boot (Java)
+Database: PostgreSQL
+Database Migration: Flyway
+
+Reasons for Selection
+
+Angular
+Angular provides a structured framework for building single page applications and offers built-in tools for routing, forms, and HTTP communication.
+
+Spring Boot
+Spring Boot enables rapid development of REST APIs with strong ecosystem support, dependency injection, and robust validation features.
+
+PostgreSQL
+PostgreSQL provides strong reliability, ACID compliance, and excellent query performance for structured data.
+
+Flyway
+Flyway ensures database schema versioning and consistent migrations across development and deployment environments.
+
+CSV Streaming
+CSV files are processed line by line rather than loading the entire file into memory, which improves performance and scalability.
+
+Pagination
+Search results are paginated to ensure the application remains responsive even with large datasets.
+
+Optimistic Locking
+A row version column is used to prevent concurrent update conflicts when multiple users edit the same record.

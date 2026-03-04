@@ -1,0 +1,52 @@
+The solution is implemented as a modern web application consisting of three main layers.
+
+Frontend Layer
+Angular Single Page Application
+
+Responsibilities:
+• Upload CSV pricing feeds
+• Provide search interface with filters
+• Display paginated pricing records
+• Allow editing of pricing records
+• Communicate with backend APIs using HTTP
+
+Backend Layer
+Spring Boot REST API
+
+Responsibilities:
+• Accept CSV uploads
+• Parse and validate CSV records
+• Persist pricing data
+• Provide search APIs with filters
+• Handle updates to pricing records
+• Enforce business rules and validations
+
+Data Layer
+PostgreSQL Database
+
+Responsibilities:
+• Persist pricing records
+• Enforce data integrity
+• Provide efficient query performance via indexing
+
+Database Schema
+
+Table: pricing_record
+
+Fields:
+• id (UUID – primary key)
+• store_id
+• sku
+• product_name
+• price
+• price_date
+• source_file
+• row_version (optimistic locking)
+• created_at
+• updated_at
+
+Business Key Constraint
+
+A pricing record is uniquely identified by:
+
+store_id + sku + price_date
